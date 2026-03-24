@@ -1,0 +1,8 @@
+{
+  "vtex.viewContainer.title": "VTEX CLI",
+  "vtex.view.commands.name": "Commands",
+  "vtex.command.openPanel": "VTEX: Open CLI Interface",
+  "vtex.command.refreshWhoami": "VTEX: Refresh Information (whoami)",
+  "vtex.command.selectAccount": "VTEX: Select Account",
+  "vtex.command.selectWorkspace": "VTEX: Select Workspace"
+}

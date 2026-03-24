@@ -35,14 +35,16 @@
   "categories": [
     "Other"
   ],
-  "activationEvents": [],
+  "activationEvents": [
+    "onView:vtex-cli-gui.sidebarView"
+  ],
   "main": "./dist/extension.js",
   "contributes": {
     "viewsContainers": {
       "activitybar": [
         {
           "id": "vtex-sidebar",
-          "title": "VTEX CLI",
+          "title": "%vtex.viewContainer.title%",
           "icon": "icon.svg"
         }
       ]
@@ -50,16 +52,29 @@
     "views": {
       "vtex-sidebar": [
         {
+          "icon": "icon.svg",
           "type": "webview",
           "id": "vtex-cli-gui.sidebarView",
-          "name": "Commands"
+          "name": "%vtex.view.commands.name%"
         }
       ]
     },
     "commands": [
       {
         "command": "vtex-cli-gui.openPanel",
-        "title": "VTEX: Abrir Interface CLI"
+        "title": "%vtex.command.openPanel%"
+      },
+      {
+        "command": "vtex-cli-gui.refreshWhoami",
+        "title": "%vtex.command.refreshWhoami%"
+      },
+      {
+        "command": "vtex-cli-gui.selectAccount",
+        "title": "%vtex.command.selectAccount%"
+      },
+      {
+        "command": "vtex-cli-gui.selectWorkspace",
+        "title": "%vtex.command.selectWorkspace%"
       }
     ]
   },
@@ -78,15 +93,18 @@
     "test": "vscode-test"
   },
   "devDependencies": {
-    "@types/vscode": "^1.108.1",
     "@types/mocha": "^10.0.10",
     "@types/node": "22.x",
-    "typescript-eslint": "^8.52.0",
-    "eslint": "^9.39.2",
+    "@types/vscode": "^1.108.1",
+    "@vscode/test-cli": "^0.0.12",
+    "@vscode/test-electron": "^2.5.2",
     "esbuild": "^0.27.2",
+    "eslint": "^9.39.2",
     "npm-run-all": "^4.1.5",
     "typescript": "^5.9.3",
-    "@vscode/test-cli": "^0.0.12",
-    "@vscode/test-electron": "^2.5.2"
+    "typescript-eslint": "^8.52.0"
+  },
+  "dependencies": {
+    "@vscode/l10n": "^0.0.18"
   }
 }
